@@ -1,0 +1,22 @@
+Options -Indexes
+
+# ── Archivos privados: nunca se sirven por la web ──
+# (.env con la clave de la BD, logs, SQL, scripts…). Se hereda a las subcarpetas.
+<IfModule mod_authz_core.c>
+  <FilesMatch "(^\.|\.(env|sql|log|lock|cache|sh|md|example|bak|old)$)">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+RewriteEngine On
+
+# Solo index.php atiende peticiones; el resto del backend es interno
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(logs|cache|migrations|api|lib)/ - [F,L]
+
+# Pasar Authorization header a PHP (necesario en Apache/MAMP)
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]

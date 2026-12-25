@@ -1,0 +1,1 @@
+import{r as t}from"./index-C8xQznu4.js";function r({v:e}){return e?t.jsxs("span",{className:`fila-sub vence-texto vence-${e.tono}`,children:[e.texto,e.detalle&&` (${e.detalle})`]}):null}export{r as V};
